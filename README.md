@@ -1,19 +1,21 @@
 # activities
 
-Espejo de la actividad de la organización **VeritaX-Protocol**. Cada commit de cada repositorio público de la organización se replica aquí, 1 a 1, como un commit vacío:
+🌐 **English** · [Español](README.es.md)
 
-- mensaje: `repo - asunto original` (solo la primera línea del mensaje; los commits creados antes del 5 nov 2026 usan el formato `[repo] asunto`);
-- autor y fecha: los del commit original;
-- cuerpo: `Source: VeritaX-Protocol/repo@sha`, que evita duplicados.
+Mirror of the activity of the **VeritaX-Protocol** organization. Every commit of every public repository of the organization is replicated here, 1 to 1, as an empty commit:
 
-Sirve para que herramientas que solo leen un repositorio (como Apex) vean la actividad de toda la organización apuntando a este.
+- message: `repo - original subject` (first line of the message only; commits made before 5 Nov 2026 use the format `[repo] subject`);
+- author and date: those of the original commit;
+- body: `Source: VeritaX-Protocol/repo@sha`, which avoids duplicates.
 
-## Cómo se actualiza
+It lets tools that read only one repository (such as Apex) see the activity of the whole organization by pointing at this one.
 
-El workflow [`sync`](.github/workflows/sync.yml) corre cada 30 minutos (y a mano con *Run workflow*). Ejecuta [`scripts/sync.sh`](scripts/sync.sh), que crea los commits que faltan y termina con una verificación: por repo, los espejos deben ser al menos tantos como commits tiene el original.
+## How it is updated
 
-Reglas: `activities` no se replica a sí mismo; solo se replican repos públicos; los repos nuevos entran solos.
+The [`sync`](.github/workflows/sync.yml) workflow runs every 30 minutes (and by hand with *Run workflow*). It runs [`scripts/sync.sh`](scripts/sync.sh), which creates the missing commits and ends with a check: per repo, the mirrors must be at least as many as the commits of the original.
 
-**Actualizar de inmediato:** GitHub suele retrasar los workflows programados (en la práctica corren cada 4 a 6 horas, no cada 30 minutos), así que un commit nuevo puede tardar en aparecer aquí. Cuando necesite que se refleje enseguida, ejecute *Run workflow* (pestaña *Actions* → `sync` → *Run workflow*) o, desde la terminal, `gh workflow run sync.yml`. Esto lanza la sincronización al instante en lugar de esperar a la siguiente ejecución programada.
+Rules: `activities` does not mirror itself; only public repos are mirrored; new repos join on their own.
 
-Local: `scripts/sync.sh` (requiere `gh` autenticado) o `scripts/sync.sh verificar`.
+**Updating right away:** GitHub often delays scheduled workflows (in practice they run every 4 to 6 hours, not every 30 minutes), so a new commit can take a while to show up here. When you need it reflected at once, run *Run workflow* (*Actions* tab → `sync` → *Run workflow*) or, from the terminal, `gh workflow run sync.yml`. This starts the sync immediately instead of waiting for the next scheduled run.
+
+Local: `scripts/sync.sh` (needs an authenticated `gh`) or `scripts/sync.sh verificar`.
